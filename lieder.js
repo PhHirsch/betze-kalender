@@ -73,7 +73,7 @@ wollen wir zu dir stehen.
 Bis der Tod uns trennt,
 bis die Welt untergeht,
 für immer FCK!`,
-      funfact: "Stefan Kuntz erzielte 75 Bundesliga-Tore für den FCK.",
+      funfact: "Trainer Torsten Lieberknecht ist ein echter Pfälzer aus Haßloch. Als Jugendspieler wurde er 1992 mit den A-Junioren des FCK Deutscher Meister – zusammen mit Thomas Hengen.",
       pfaelzisch: { wort: "Dummel dich!", kurz: "Beeil dich!", bedeutung: "Beeil dich! – nützlich, wenn der Zug zum Stadion gleich fährt." }
     },
     {
