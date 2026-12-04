@@ -1,4 +1,4 @@
-# Betze-Adventskalender 🔴⚪
+# Flos Trainingslager für den Lautern-Auswärtsblock 🔴⚪
 
 Ein kleiner Adventskalender, um die FCK-Fangesänge bis zum Auswärtsspiel in Bielefeld (Fr. 11.12.2026, 18:30) zu lernen. Ab dem 4.12. öffnet sich jeden Tag ein Türchen mit einem Lied zum Anhören und dem Text zum Mitlesen.
 

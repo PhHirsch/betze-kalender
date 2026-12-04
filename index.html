@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#7a0a1c">
-<title>Betze-Adventskalender</title>
+<title>Flos Trainingslager</title>
 <style>
   :root{--rot:#c8102e;--dunkel:#7a0a1c;--bg:#1a0408;--karte:#2a080e;--text:#f6e9eb;--muted:#d3aab1}
   *{box-sizing:border-box;min-width:0}
@@ -13,6 +13,7 @@
   h1{margin:0;font-size:clamp(1.7rem,6vw,2.5rem);line-height:1.1}
   h1 span{color:var(--rot);text-shadow:0 0 18px rgba(200,16,46,.6)}
   .sub{color:var(--muted);margin:8px 0 0}
+  .foto{display:block;width:min(240px,60vw);height:auto;aspect-ratio:3/4;object-fit:cover;margin:0 auto 18px;border-radius:16px;border:4px solid #fff;box-shadow:0 0 0 3px var(--rot),0 12px 30px rgba(0,0,0,.5);transform:rotate(-2deg)}
   .countdown{display:inline-block;margin-top:14px;padding:8px 16px;border:1px solid var(--rot);border-radius:999px;font-weight:600;font-variant-numeric:tabular-nums}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;max-width:760px;margin:22px auto;padding:0 16px}
   .tuer{position:relative;aspect-ratio:1/1.1;border-radius:14px;border:2px solid var(--rot);background:linear-gradient(145deg,var(--rot),var(--dunkel));color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font:inherit;padding:10px;transition:transform .15s}
@@ -46,7 +47,8 @@
 </head>
 <body>
 <header>
-  <h1>Betze-<span>Adventskalender</span></h1>
+  <img class="foto" src="img/flo-und-ich.jpg" alt="Flo und Philip" width="675" height="900">
+  <h1>Flos <span>Trainingslager</span><br>für den Lautern-Auswärtsblock</h1>
   <p class="sub" id="untertitel"></p>
   <div class="countdown" id="countdown"></div>
 </header>
@@ -85,7 +87,7 @@
   }
 
   document.getElementById("untertitel").textContent =
-    (K.fuer ? "Für " + K.fuer + ": " : "") + n + " Türchen bis zum Auswärtsspiel in Bielefeld – jeden Tag ein Lied für den Gästeblock.";
+    n + " Türchen bis zum Auswärtsspiel in Bielefeld – jeden Tag ein Lied für den Gästeblock.";
 
   function countdown(){
     const ms = anstoss - new Date();
