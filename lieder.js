@@ -1,87 +1,92 @@
 // ============================================================
-//  Betze-Adventskalender – Inhalte
-//  Hier trägst du pro Türchen Titel, Tipp, Liedtext und Audio ein.
+//  Flos Trainingslager – Inhalte
+//  Pro Türchen: Titel, Tipp, Video, Liedtext, Fun Fact, Pfälzisch.
 //
-//  audio: Dateiname einer MP3 im Ordner "audio/", z. B. "audio/01-betzelied.mp3"
-//  link:  optional ein YouTube-Link (wird angezeigt, wenn keine Audiodatei da ist)
-//  text:  Liedtext zwischen den Backticks `...` – Zeilenumbrüche bleiben erhalten
+//  video:  { id: "YouTube-ID", hochkant: true }  – hochkant: true für Shorts
+//  audio:  optional MP3 im Ordner "audio/", z. B. "audio/01.mp3"
+//  text:   Liedtext zwischen den Backticks `...`
 // ============================================================
 
 window.KALENDER = {
-  fuer: "Flo",                    // Name für Urkunde
+  fuer: "Flo",                    // Name für die Urkunde
   start: "2026-12-04",            // Türchen 1 öffnet an diesem Tag
   anstoss: "2026-12-11T18:30",    // Anpfiff in Bielefeld
   spiel: "Arminia Bielefeld – 1. FC Kaiserslautern · SchücoArena",
 
   tueren: [
     {
-      titel: "Das Betzelied",
-      tipp: "Das Stadionlied vom Betzenberg, 1978 geschrieben – Fritz Walter hatte die Idee. Erst den Refrain lernen, die Strophen kommen von allein.",
-      audio: "",
-      link: "",
-      text: ``,
+      titel: "Schalalala Kaiserslautern",
+      tipp: "Der perfekte Einstieg: kaum Text, viel Melodie. Einfach mitsummen, bis es von allein kommt.",
+      video: { id: "cNb_fUrWqmI", hochkant: true },
+      text: `Schalalalalalala Kaiserslautern`,
       funfact: "Bei der WM 1954 standen fünf Spieler des FCK im Weltmeister-Team – mehr als von jedem anderen Verein.",
       pfaelzisch: { wort: "Woi", bedeutung: "Wein. Wird in der Pfalz gern als Schorle getrunken." }
     },
     {
-      titel: "Das Pfalzlied",
-      tipp: "Die Pfälzer Hymne. Schals hoch, langsam und feierlich singen.",
-      audio: "",
-      link: "",
-      text: ``,
+      titel: "Hört ihr die Kurve schrein",
+      tipp: "Ein Klassiker der Kurve – die letzte Zeile darf ruhig richtig laut werden.",
+      video: { id: "gq6lVKl6nwk", hochkant: true },
+      text: `Hört ihr die Kurve schrein,
+alles für den Verein.
+Wir lassen dich nie im Stich,
+Lautern, ich liebe dich!`,
       funfact: "Das Stadion auf dem Betzenberg heißt seit 1985 Fritz-Walter-Stadion, benannt nach dem Weltmeister-Kapitän von 1954.",
       pfaelzisch: { wort: "Dubbeglas", bedeutung: "Das typische Pfälzer Schoppenglas mit den eingedrückten Punkten (Dubbe = Tupfen)." }
     },
     {
-      titel: "Lied Nr. 3",
-      tipp: "Ein kurzer Schlachtruf, den der ganze Block mitruft – ideal zum Warmwerden.",
-      audio: "",
-      link: "",
-      text: ``,
+      titel: "Lautern allez",
+      tipp: "Kurz, laut, endlos wiederholbar. Beim letzten „allez“ wird’s immer schneller.",
+      video: { id: "G4BuHkF0AL0", hochkant: false },
+      text: `Lautern allez, Lautern allez,
+Lautern allez, allez, allez, allez!`,
       funfact: "1998 wurde der FCK unter Otto Rehhagel Deutscher Meister – als Aufsteiger. Das hat in der Bundesliga sonst niemand geschafft.",
-      pfaelzisch: { wort: "Grumbeere", bedeutung: "Kartoffeln." }
-    },
-    {
-      titel: "Lied Nr. 4",
-      tipp: "Der Klassiker nach einem Tor.",
-      audio: "",
-      link: "",
-      text: ``,
-      funfact: "Rekordspieler des FCK in der Bundesliga ist Werner Melzer mit 374 Einsätzen.",
-      pfaelzisch: { wort: "ajo", bedeutung: "„Ja“ bzw. „na klar“ – passt fast immer." }
-    },
-    {
-      titel: "Lied Nr. 5",
-      tipp: "Ein Wechselgesang – eine Seite ruft, die andere antwortet.",
-      audio: "",
-      link: "",
-      text: ``,
-      funfact: "Stefan Kuntz erzielte 75 Bundesliga-Tore für den FCK.",
-      pfaelzisch: { wort: "ebbes", bedeutung: "Etwas. „Willscht ebbes trinke?“" }
-    },
-    {
-      titel: "Lied Nr. 6",
-      tipp: "Das Lied, das im Gästeblock auch bei Rückstand nicht aufhört.",
-      audio: "",
-      link: "",
-      text: ``,
-      funfact: "Seinen ersten DFB-Pokal holte der FCK 1990. Im Pokalfinale 1996 hieß der Gegner Karlsruher SC.",
-      pfaelzisch: { wort: "Dummel dich!", bedeutung: "Beeil dich! – nützlich, wenn der Zug zum Stadion gleich fährt." }
-    },
-    {
-      titel: "Lied Nr. 7",
-      tipp: "Das Auswärtslied – damit grüßt der Gästeblock die Heimkurve.",
-      audio: "",
-      link: "",
-      text: ``,
-      funfact: "Nach dem Umbau für die WM 2006 fasste das Fritz-Walter-Stadion 49.327 Zuschauer.",
       pfaelzisch: { wort: "Lautre", bedeutung: "So sagt der Pfälzer zu Kaiserslautern." }
     },
     {
+      titel: "Deutscher Pokalsieger 1996",
+      tipp: "Ein bisschen Selbstironie gehört dazu: 1996 den Pokal geholt – und trotzdem abgestiegen.",
+      video: { id: "Kz1z3FpDUXw", hochkant: true },
+      text: `Trotz der zweiten Liga,
+deutscher Pokalsieger!
+1996, FCK!`,
+      funfact: "Seinen ersten DFB-Pokal holte der FCK 1990. Im Pokalfinale 1996 hieß der Gegner Karlsruher SC.",
+      pfaelzisch: { wort: "ajo", bedeutung: "„Ja“ bzw. „na klar“ – passt fast immer." }
+    },
+    {
+      titel: "Forza FCK",
+      tipp: "Rot-weiß-rot olé – hier gehen die Schals hoch.",
+      video: { id: "TQzv4m6EXg8", hochkant: true },
+      text: `Forza FCK,
+rot weiß rot olé.
+Mein Leben hab ich dir vermacht,
+jeden Tag und jede Nacht.`,
+      funfact: "Rekordspieler des FCK in der Bundesliga ist Werner Melzer mit 374 Einsätzen.",
+      pfaelzisch: { wort: "ebbes", bedeutung: "Etwas. „Willscht ebbes trinke?“" }
+    },
+    {
+      titel: "Ein Leben lang",
+      tipp: "Das Treue-Lied – das singt der Gästeblock auch, wenn es mal nicht läuft.",
+      video: { id: "fx-HyT7nuxc", hochkant: true },
+      text: `Ein Leben lang
+wollen wir zu dir stehen.
+Bis der Tod uns trennt,
+bis die Welt untergeht,
+für immer FCK!`,
+      funfact: "Stefan Kuntz erzielte 75 Bundesliga-Tore für den FCK.",
+      pfaelzisch: { wort: "Dummel dich!", bedeutung: "Beeil dich! – nützlich, wenn der Zug zum Stadion gleich fährt." }
+    },
+    {
+      titel: "Das Palzlied",
+      tipp: "Das Palzlied zum Schluss – vor dem Anpfiff singt es das ganze Stadion. Mit Kalmit, Dahner Höh und ganz viel Heimatgefühl. Für Nordlichter die Königsdisziplin!",
+      video: { id: "_IrQmwloi3M", hochkant: true },
+      text: ``,
+      funfact: "Nach dem Umbau für die WM 2006 fasste das Fritz-Walter-Stadion 49.327 Zuschauer.",
+      pfaelzisch: { wort: "annerschtwu", bedeutung: "Anderswo. Und annerschtwu is annerscht – eben nicht wie in de Palz." }
+    },
+    {
       titel: "Spieltag!",
-      tipp: "Heute 18:30 in Bielefeld. Im Gästeblock gibt der Vorsänger mit dem Megafon das Lied vor – einfach auf ihn achten und einsteigen. Alles nochmal durchhören und dann: Auf geht’s, Lautern!",
-      audio: "",
-      link: "",
+      tipp: "Heute 18:30 in Bielefeld. Im Gästeblock gibt der Vorsänger mit dem Megafon das Lied vor – einfach auf ihn achten und einsteigen. Hier nochmal alle Lieder zum Durchhören. Auf geht’s, Lautern!",
+      wiederholung: true,
       text: ``,
       funfact: "43 Pflichtspiele gab es bisher zwischen Bielefeld und dem FCK: 21 Siege für Lautern, nur 10 für die Arminia.",
       pfaelzisch: { wort: "Betze", bedeutung: "Der Betzenberg – Berg, Stadion und Heimat in einem Wort." }

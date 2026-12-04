@@ -6,7 +6,12 @@ Ein kleiner Adventskalender, um die FCK-Fangesänge bis zum Auswärtsspiel in Bi
 
 Alle Inhalte stehen in **`lieder.js`**: Titel, Tipp, Liedtext und Audio für jedes Türchen.
 
-### Songs hinzufügen
+### Videos
+
+Jedes Türchen zeigt ein YouTube-Video direkt im Kalender. In `lieder.js` steht dafür z. B.
+`video: { id: "cNb_fUrWqmI", hochkant: true },` – die ID ist der Teil der YouTube-Adresse nach `shorts/` bzw. `v=`, `hochkant: true` für Shorts.
+
+### Songs hinzufügen (optional, statt Video)
 
 1. Die MP3-Datei in den Ordner **`audio/`** hochladen, z. B. `audio/01-betzelied.mp3`.
    Auf GitHub geht das so: Ordner `audio` öffnen → **Add file → Upload files**.

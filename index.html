@@ -41,6 +41,14 @@
   .meta{color:var(--muted);font-size:.85rem;margin-bottom:10px}
   .tipp{background:rgba(200,16,46,.15);border-left:3px solid var(--rot);padding:10px 12px;border-radius:6px;font-size:.93rem;margin:12px 0}
   audio{width:100%;margin:10px 0}
+  .video{position:relative;margin:12px auto 4px;border-radius:12px;overflow:hidden;background:#000}
+  .video.quer{width:100%;aspect-ratio:16/9}
+  .video.hoch{width:min(100%,320px);aspect-ratio:9/16;max-height:62vh}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .klein{text-align:center;font-size:.8rem;margin-bottom:6px}
+  .klein a{color:var(--muted)}
+  .liste{display:grid;gap:8px;margin:12px 0}
+  .liste .btn{justify-content:flex-start;text-align:left}
   .text{white-space:pre-wrap;font-size:1.08rem;line-height:1.65;background:#160306;padding:14px;border-radius:10px;margin:12px 0}
   .leer{color:var(--muted);font-style:italic}
   .reihe{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -145,17 +153,20 @@
 
   function oeffnen(i){
     const tu = K.tueren[i], letzte = i === n - 1;
-    const anhoeren = tu.audio
-      ? `<audio controls preload="none" src="${esc(tu.audio)}"></audio>`
-      : `<div class="reihe"><a class="btn voll" target="_blank" rel="noopener" href="${/^https:\/\//.test(tu.link) ? esc(tu.link) : yt(tu.titel)}">▶️ Auf YouTube anhören</a></div>`;
-    const extraLink = tu.audio && /^https:\/\//.test(tu.link)
-      ? `<div class="reihe"><a class="btn" target="_blank" rel="noopener" href="${esc(tu.link)}">Video ansehen</a></div>` : "";
+    const vid = tu.video && /^[\w-]{6,20}$/.test(tu.video.id) ? tu.video : null;
+    const anhoeren = vid
+      ? `<div class="video ${vid.hochkant ? "hoch" : "quer"}"><iframe src="https://www.youtube-nocookie.com/embed/${vid.id}?rel=0&playsinline=1" title="${esc(tu.titel)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+         <div class="klein"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${vid.id}">Video startet nicht? Auf YouTube öffnen</a></div>`
+      : tu.audio ? `<audio controls preload="none" src="${esc(tu.audio)}"></audio>` : "";
+    const liste = tu.wiederholung
+      ? `<div class="liste">${K.tueren.slice(0, i).map((t, j) => `<button class="btn" data-j="${j}">${j + 1}. ${esc(t.titel)}</button>`).join("")}</div>` : "";
+    const hatText = tu.text && tu.text.trim();
     document.getElementById("inhalt").innerHTML = `
-      <h2>${esc(tu.titel)}</h2>
+      <h2 tabindex="-1" autofocus style="outline:none">${esc(tu.titel)}</h2>
       <div class="meta">Türchen ${i + 1} · ${fmt(tagVon(i))}${letzte ? " · " + esc(K.spiel) : ""}</div>
       ${tu.tipp ? `<div class="tipp">${esc(tu.tipp)}</div>` : ""}
-      ${anhoeren}${extraLink}
-      <div class="text">${tu.text && tu.text.trim() ? esc(tu.text.trim()) : '<span class="leer">Der Text kommt noch.</span>'}</div>
+      ${anhoeren}${liste}
+      ${hatText ? `<div class="text">${esc(tu.text.trim())}</div>` : (tu.wiederholung ? "" : '<div class="text"><span class="leer">Den Text am besten im Video mitlesen.</span></div>')}
       ${tu.funfact || tu.pfaelzisch ? `<div class="extra">
         ${tu.funfact ? `<div class="box"><h3>FCK-Fun-Fact</h3>${esc(tu.funfact)}</div>` : ""}
         ${tu.pfaelzisch ? `<div class="box"><h3>Pfälzisch für Nordlichter</h3><div class="wort">${esc(tu.pfaelzisch.wort)}</div>${esc(tu.pfaelzisch.bedeutung)}</div>` : ""}
@@ -164,7 +175,9 @@
       <div class="reihe"><button class="btn" id="zu">Schließen</button></div>`;
     document.getElementById("gel").onchange = e => { store.set("betze_gelernt_" + i, e.target.checked ? "1" : "0"); zeichnen(); };
     document.getElementById("zu").onclick = () => dlg.close();
-    dlg.showModal();
+    document.querySelectorAll("#inhalt .liste [data-j]").forEach(b => b.onclick = () => oeffnen(+b.dataset.j));
+    document.getElementById("inhalt").scrollTop = 0; dlg.scrollTop = 0;
+    if (!dlg.open) dlg.showModal();
   }
 
   document.getElementById("grid").addEventListener("click", e => {
@@ -173,7 +186,7 @@
     istOffen(i) ? oeffnen(i) : toast(`Geduld! Türchen ${i + 1} öffnet am ${fmt(tagVon(i))}.`);
   });
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener("close", () => { const a = dlg.querySelector("audio"); if (a) a.pause(); });
+  dlg.addEventListener("close", () => { const a = dlg.querySelector("audio"); if (a) a.pause(); const f = dlg.querySelector("iframe"); if (f) f.remove(); });
 
   function urkunde(){
     const W = 1080, H = 1350, c = document.createElement("canvas");
