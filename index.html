@@ -66,6 +66,21 @@
   .box h3{margin:0 0 4px;font-size:.78rem;color:#ff8fa0;font-weight:700}
   .box .wort{font-size:1.15rem;font-weight:800}
   #urkundeBild{width:100%;height:auto;border-radius:10px;display:block}
+  .rate{display:block;width:100%;text-align:left;font:inherit;color:var(--text);cursor:pointer;border:2px dashed #ff8fa0;background:linear-gradient(135deg,#3a0c14,#160306);border-radius:12px;padding:14px;margin:12px 0}
+  .rate h3{margin:0 0 6px;font-size:.78rem;color:#ff8fa0}
+  .rate .frage{font-size:1.05rem}
+  .rate .wort{font-size:1.5rem;font-weight:800;display:block;margin:2px 0}
+  .rate .los{font-size:.82rem;color:var(--muted)}
+  .rate .antwort{display:none;margin-top:8px;padding-top:8px;border-top:1px solid #5e1a26}
+  .rate.auf{border-style:solid}
+  .rate.auf .antwort{display:block}.rate.auf .los{display:none}
+  .woerter{max-width:760px;margin:0 auto 26px;padding:0 16px}
+  .woerter h2{font-size:1.15rem;margin:0 0 4px}
+  .woerter p{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+  .wliste{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+  .wk{background:var(--karte);border:1px solid #5e1a26;border-radius:12px;padding:10px 12px;font-size:.9rem}
+  .wk b{display:block;font-size:1.1rem;color:#fff}
+  .wk.zu{color:#8d6a71;font-style:italic}
   .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#fff;color:var(--dunkel);padding:10px 16px;border-radius:10px;font-weight:600;display:none;z-index:9}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -87,6 +102,11 @@
 </header>
 
 <div class="grid" id="grid"></div>
+<section class="woerter">
+  <h2>Pfälzisch für Nordlichter</h2>
+  <p>Hinter jedem Türchen wartet ein Wort. Hier sammelt sich dein Wörterbuch für den Gästeblock.</p>
+  <div class="wliste" id="wliste"></div>
+</section>
 <p class="hinweis">Jeden Tag geht ein Türchen auf. Lied anhören, Text mitlesen, mitsingen – und abhaken, wenn es sitzt.</p>
 
 <dialog id="dlg"><div class="dk" id="inhalt"></div></dialog>
@@ -136,6 +156,10 @@
   }
 
   function zeichnen(){
+    const offeneW = K.tueren.filter((tu, i) => tu.pfaelzisch && istOffen(i));
+    const zuW = K.tueren.filter((tu, i) => tu.pfaelzisch && !istOffen(i)).length;
+    document.getElementById("wliste").innerHTML = offeneW.map(tu => `<div class="wk"><b>${esc(tu.pfaelzisch.wort)}</b>${esc(tu.pfaelzisch.bedeutung)}</div>`).join("")
+      + (zuW ? `<div class="wk zu">🔒 Noch ${zuW} Wort${zuW === 1 ? "" : "e"} hinter den Türchen</div>` : "");
     const geschafft = K.tueren.filter((_, i) => istOffen(i) && gelernt(i)).length;
     document.getElementById("fzahl").textContent = `${geschafft} von ${n} Liedern sitzen`;
     document.getElementById("fbalken").style.width = (geschafft / n * 100) + "%";
@@ -165,17 +189,22 @@
       <h2 tabindex="-1" autofocus style="outline:none">${esc(tu.titel)}</h2>
       <div class="meta">Türchen ${i + 1} · ${fmt(tagVon(i))}${letzte ? " · " + esc(K.spiel) : ""}</div>
       ${tu.tipp ? `<div class="tipp">${esc(tu.tipp)}</div>` : ""}
+      ${tu.pfaelzisch ? `<button class="rate" id="rate" aria-expanded="false"><h3>Pfälzisch für Nordlichter · Wort des Tages</h3>
+        <span class="frage">Was heißt …</span><span class="wort">${esc(tu.pfaelzisch.wort)}</span>
+        <span class="los">Erst raten, dann tippen 👆</span>
+        <span class="antwort">${esc(tu.pfaelzisch.bedeutung)}</span></button>` : ""}
       ${anhoeren}
       ${hatText ? `<div class="text">${esc(tu.text.trim())}</div>` : '<div class="text"><span class="leer">Den Text am besten im Video mitlesen.</span></div>'}
       ${liste ? `<h3 style="margin:18px 0 0;font-size:1rem">Alle Lieder nochmal</h3>${liste}` : ""}
-      ${tu.funfact || tu.pfaelzisch ? `<div class="extra">
+      ${tu.funfact ? `<div class="extra">
         ${tu.funfact ? `<div class="box"><h3>FCK-Fun-Fact</h3>${esc(tu.funfact)}</div>` : ""}
-        ${tu.pfaelzisch ? `<div class="box"><h3>Pfälzisch für Nordlichter</h3><div class="wort">${esc(tu.pfaelzisch.wort)}</div>${esc(tu.pfaelzisch.bedeutung)}</div>` : ""}
       </div>` : ""}
       <label class="check"><input type="checkbox" id="gel" ${gelernt(i) ? "checked" : ""}> Sitzt! Kann ich auswendig.</label>
       <div class="reihe"><button class="btn" id="zu">Schließen</button></div>`;
     document.getElementById("gel").onchange = e => { store.set("betze_gelernt_" + i, e.target.checked ? "1" : "0"); zeichnen(); };
     document.getElementById("zu").onclick = () => dlg.close();
+    const r = document.getElementById("rate");
+    if (r) r.onclick = () => { r.classList.toggle("auf"); r.setAttribute("aria-expanded", r.classList.contains("auf")); };
     document.querySelectorAll("#inhalt .liste [data-j]").forEach(b => b.onclick = () => oeffnen(+b.dataset.j));
     document.getElementById("inhalt").scrollTop = 0; dlg.scrollTop = 0;
     if (!dlg.open) dlg.showModal();
