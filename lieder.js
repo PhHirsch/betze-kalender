@@ -80,7 +80,13 @@ für immer FCK!`,
       titel: "Das Palzlied",
       tipp: "Das Palzlied zum Schluss – vor dem Anpfiff singt es das ganze Stadion. Mit Kalmit, Dahner Höh und ganz viel Heimatgefühl. Für Nordlichter die Königsdisziplin!",
       video: { id: "_IrQmwloi3M", hochkant: true },
-      text: ``,
+      text: `Warscht du ämol uff de Kalmit odder uff de Dahner Heh?
+Hoscht du ämol amme Herbschtag meuens die Newwel steige seh?
+Bischt mol barfuss dursch die Wies gerennt oder unner Bäm
+Disch blo hiegelet, die Are zu un äfach bloß geträmt? Des wär alles nix Besondres, sagscht du, un du mischt jetzt geh
+Weil es geb außer de Palz jo a noch anneres zu seh
+Sischer hoscht du rescht, wann du sagscht, dass ders annerschtwu a gfallt
+Awwer annerschtwu is annerscht und halt net wie in de Palz.`,
       funfact: "Nach dem Umbau für die WM 2006 fasste das Fritz-Walter-Stadion 49.327 Zuschauer.",
       pfaelzisch: { wort: "annerschtwu", kurz: "Anderswo", bedeutung: "Anderswo. Und annerschtwu is annerscht – eben nicht wie in de Palz." }
     },
@@ -89,7 +95,47 @@ für immer FCK!`,
       tipp: "Heute 18:30 in Bielefeld – und zum Abschluss die Hymne vom Betzenberg, 1978 geschrieben, Fritz Walter hatte die Idee. Beim Refrain „Olé Olé“ singt jeder mit. Im Gästeblock gibt der Vorsänger mit dem Megafon das Lied vor – einfach auf ihn achten und einsteigen. Darunter nochmal alle Lieder zum Durchhören. Auf geht’s, Lautern!",
       video: { id: "At2a074KXg4", hochkant: false },
       wiederholung: true,
-      text: ``,
+      text: `Wenn am Wochenende die Massen,
+in die Fußballstadien zieh'n,
+da kann ich es nicht lassen,
+mich zieht's zum Betze hin,
+die Stimmung ist dort ganz famos,
+wie kann's auch anders sein,
+und geht das Spiel dann richtig los,
+stimmen alle mit mir ein:
+
+Olé Olé, Olé Ola,
+der FCK ist wieder da!
+Olé Olé, Olé Ola,
+die roten Teufel sind ganz wunderbar!
+
+Jeder Club ist uns willkommen,
+jede Mannschaft gern geseh'n (außer Bayern),
+doch die Punkte werden ihnen abgenommen,
+bevor sie wieder nach Hause geh'n,
+das war schon bei Fritz Walter so,
+und wird nie anders sein,
+der FCK wird niemals untergeh'n,
+darauf stimmen alle ein:
+
+Olé Olé, Olé Ola,
+der FCK ist wieder da!
+Olé Olé, Olé Ola,
+die roten Teufel sind ganz wunderbar!
+
+Läuft im Spiel mal nichts zusammen,
+und es will und will nichts geh'n (so wie immer),
+so woll'n wir doch geschlossen,
+hinter uns'rer Mannschaft steh'n (so wie immer),
+wenn am Schluss wir dann doch Sieger sind,
+dann wird es allen klar,
+solang's in Deutschland Fußball gibt,
+gibt es auch den FCK!
+
+Olé Olé, Olé Ola,
+der FCK ist wieder da!
+Olé Olé, Olé Ola,
+die roten Teufel sind ganz wunderbar!`,
       funfact: "43 Pflichtspiele gab es bisher zwischen Bielefeld und dem FCK: 21 Siege für Lautern, nur 10 für die Arminia.",
       pfaelzisch: { wort: "Betze", kurz: "Der Betzenberg", bedeutung: "Der Betzenberg – Berg, Stadion und Heimat in einem Wort." }
     }
