@@ -47,6 +47,16 @@
   .btn.voll{background:var(--rot);color:#fff}
   .check{margin-top:14px;display:flex;align-items:center;gap:10px;font-size:1rem;cursor:pointer}
   .check input{width:22px;height:22px;accent-color:var(--rot)}
+  .fortschritt{max-width:420px;margin:18px auto 0;text-align:left}
+  .fortschritt .zeile{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:6px}
+  .balken{height:14px;border-radius:999px;background:#3a0c14;overflow:hidden;border:1px solid #5e1a26}
+  .balken i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rot),#ff5a73);border-radius:999px;transition:width .5s}
+  .urkundeBtn{margin-top:12px;width:100%;justify-content:center}
+  .extra{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:14px 0}
+  .box{background:#160306;border-radius:10px;padding:12px;font-size:.92rem}
+  .box h3{margin:0 0 4px;font-size:.78rem;color:#ff8fa0;font-weight:700}
+  .box .wort{font-size:1.15rem;font-weight:800}
+  #urkundeBild{width:100%;height:auto;border-radius:10px;display:block}
   .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#fff;color:var(--dunkel);padding:10px 16px;border-radius:10px;font-weight:600;display:none;z-index:9}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -59,6 +69,11 @@
   <div class="timer" id="timer">
     <div class="lbl">Anpfiff in Bielefeld · Freitag, 11.12., 18:30 Uhr</div>
     <div class="uhr" id="uhr"><div><b id="tT">–</b><small>Tage</small></div><div><b id="tH">–</b><small>Std.</small></div><div><b id="tM">–</b><small>Min.</small></div><div><b id="tS">–</b><small>Sek.</small></div></div>
+  </div>
+  <div class="fortschritt">
+    <div class="zeile"><span>Trainingsfortschritt</span><span id="fzahl"></span></div>
+    <div class="balken"><i id="fbalken"></i></div>
+    <button class="btn voll urkundeBtn" id="urkundeBtn" hidden>🏅 Urkunde abholen</button>
   </div>
 </header>
 
@@ -112,6 +127,10 @@
   }
 
   function zeichnen(){
+    const geschafft = K.tueren.filter((_, i) => gelernt(i)).length;
+    document.getElementById("fzahl").textContent = `${geschafft} von ${n} Liedern sitzen`;
+    document.getElementById("fbalken").style.width = (geschafft / n * 100) + "%";
+    document.getElementById("urkundeBtn").hidden = geschafft < n;
     document.getElementById("grid").innerHTML = K.tueren.map((tu, i) => {
       const auf = istOffen(i), gel = auf && gelernt(i), letzte = i === n - 1;
       return `<button class="tuer ${auf ? (gel ? "gelernt" : "") : "zu"} ${letzte ? "spieltag" : ""}" data-i="${i}" aria-label="Türchen ${i+1}">
@@ -136,6 +155,10 @@
       ${tu.tipp ? `<div class="tipp">${esc(tu.tipp)}</div>` : ""}
       ${anhoeren}${extraLink}
       <div class="text">${tu.text && tu.text.trim() ? esc(tu.text.trim()) : '<span class="leer">Der Text kommt noch.</span>'}</div>
+      ${tu.funfact || tu.pfaelzisch ? `<div class="extra">
+        ${tu.funfact ? `<div class="box"><h3>FCK-Fun-Fact</h3>${esc(tu.funfact)}</div>` : ""}
+        ${tu.pfaelzisch ? `<div class="box"><h3>Pfälzisch für Nordlichter</h3><div class="wort">${esc(tu.pfaelzisch.wort)}</div>${esc(tu.pfaelzisch.bedeutung)}</div>` : ""}
+      </div>` : ""}
       <label class="check"><input type="checkbox" id="gel" ${gelernt(i) ? "checked" : ""}> Sitzt! Kann ich auswendig.</label>
       <div class="reihe"><button class="btn" id="zu">Schließen</button></div>`;
     document.getElementById("gel").onchange = e => { store.set("betze_gelernt_" + i, e.target.checked ? "1" : "0"); zeichnen(); };
@@ -151,6 +174,61 @@
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener("close", () => { const a = dlg.querySelector("audio"); if (a) a.pause(); });
 
+  function urkunde(){
+    const W = 1080, H = 1350, c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    const x = c.getContext("2d");
+    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#c8102e"); g.addColorStop(1, "#7a0a1c");
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.fillStyle = "#fff"; x.fillRect(50, 50, W - 100, H - 100);
+    x.strokeStyle = "#c8102e"; x.lineWidth = 6; x.strokeRect(75, 75, W - 150, H - 150);
+    x.textAlign = "center"; x.fillStyle = "#7a0a1c";
+    const font = (w, px) => `${w} ${px}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+    const fertig = () => {
+      x.fillStyle = "#c8102e"; x.font = font(800, 96); x.fillText("URKUNDE", W / 2, 670);
+      x.fillStyle = "#333"; x.font = font(400, 38); x.fillText("Hiermit wird bestätigt, dass", W / 2, 750);
+      x.fillStyle = "#7a0a1c"; x.font = font(800, 110); x.fillText(K.fuer || "Du", W / 2, 880);
+      x.fillStyle = "#333"; x.font = font(400, 38);
+      x.fillText("das Trainingslager für den", W / 2, 960);
+      x.fillText("Lautern-Auswärtsblock erfolgreich absolviert hat.", W / 2, 1010);
+      x.fillStyle = "#c8102e"; x.font = font(700, 44); x.fillText(`${n} von ${n} Liedern sitzen ✔`, W / 2, 1100);
+      x.fillStyle = "#7a0a1c"; x.font = font(800, 52); x.fillText("Gästeblock-tauglich!", W / 2, 1180);
+      x.fillStyle = "#777"; x.font = font(400, 28);
+      x.fillText("Bielefeld, " + anstoss.toLocaleDateString("de-DE") + " · Auf geht’s, Lautern!", W / 2, 1245);
+      zeigen(c);
+    };
+    const img = new Image();
+    img.onload = () => {
+      const r = 230, cx = W / 2, cy = 350;
+      x.save(); x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.clip();
+      const sc = Math.max(2 * r / img.width, 2 * r / img.height);
+      x.drawImage(img, cx - img.width * sc / 2, cy - img.height * sc / 2, img.width * sc, img.height * sc);
+      x.restore();
+      x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.lineWidth = 10; x.strokeStyle = "#c8102e"; x.stroke();
+      fertig();
+    };
+    img.onerror = fertig;
+    img.src = "img/flo-und-ich.jpg";
+  }
+
+  function zeigen(c){
+    const url = c.toDataURL("image/png");
+    document.getElementById("inhalt").innerHTML = `
+      <h2>🏅 Geschafft!</h2>
+      <img id="urkundeBild" src="${url}" alt="Urkunde">
+      <div class="reihe"><button class="btn voll" id="teilen">Teilen</button><a class="btn" download="Urkunde Gaesteblock.png" href="${url}">Herunterladen</a><button class="btn" id="zu">Schließen</button></div>`;
+    document.getElementById("zu").onclick = () => dlg.close();
+    document.getElementById("teilen").onclick = () => c.toBlob(async b => {
+      const f = new File([b], "Urkunde Gaesteblock.png", {type: "image/png"});
+      try {
+        if (navigator.canShare && navigator.canShare({files: [f]})) await navigator.share({files: [f], title: "Gästeblock-tauglich!"});
+        else toast("Teilen geht hier nicht – bitte herunterladen");
+      } catch (e) {}
+    });
+    if (!dlg.open) dlg.showModal();
+  }
+
+  document.getElementById("urkundeBtn").addEventListener("click", urkunde);
   zeichnen(); countdown(); countdown.h = setInterval(countdown, 1000);
 }
 </script>

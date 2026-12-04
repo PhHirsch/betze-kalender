@@ -30,3 +30,8 @@ Zweite Zeile`
 Mit `?vorschau` am Ende der Adresse sind alle Türchen offen, auch die künftigen. Damit kannst du alles prüfen, bevor dein Nachbar es sieht.
 
 Der Haken „Sitzt!“ wird nur im Browser des jeweiligen Geräts gespeichert.
+
+## Extras
+
+- **Fortschrittsbalken:** zeigt, wie viele Lieder schon abgehakt sind. Wenn alle sitzen, erscheint der Button „Urkunde abholen“ mit einer Urkunde zum Teilen.
+- **FCK-Fun-Fact** und **Pfälzisch für Nordlichter:** stehen in `lieder.js` pro Türchen unter `funfact` und `pfaelzisch`.
