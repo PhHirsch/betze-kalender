@@ -165,8 +165,9 @@
       <h2 tabindex="-1" autofocus style="outline:none">${esc(tu.titel)}</h2>
       <div class="meta">Türchen ${i + 1} · ${fmt(tagVon(i))}${letzte ? " · " + esc(K.spiel) : ""}</div>
       ${tu.tipp ? `<div class="tipp">${esc(tu.tipp)}</div>` : ""}
-      ${anhoeren}${liste}
-      ${hatText ? `<div class="text">${esc(tu.text.trim())}</div>` : (tu.wiederholung ? "" : '<div class="text"><span class="leer">Den Text am besten im Video mitlesen.</span></div>')}
+      ${anhoeren}
+      ${hatText ? `<div class="text">${esc(tu.text.trim())}</div>` : '<div class="text"><span class="leer">Den Text am besten im Video mitlesen.</span></div>'}
+      ${liste ? `<h3 style="margin:18px 0 0;font-size:1rem">Alle Lieder nochmal</h3>${liste}` : ""}
       ${tu.funfact || tu.pfaelzisch ? `<div class="extra">
         ${tu.funfact ? `<div class="box"><h3>FCK-Fun-Fact</h3>${esc(tu.funfact)}</div>` : ""}
         ${tu.pfaelzisch ? `<div class="box"><h3>Pfälzisch für Nordlichter</h3><div class="wort">${esc(tu.pfaelzisch.wort)}</div>${esc(tu.pfaelzisch.bedeutung)}</div>` : ""}

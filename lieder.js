@@ -84,8 +84,9 @@ für immer FCK!`,
       pfaelzisch: { wort: "annerschtwu", bedeutung: "Anderswo. Und annerschtwu is annerscht – eben nicht wie in de Palz." }
     },
     {
-      titel: "Spieltag!",
-      tipp: "Heute 18:30 in Bielefeld. Im Gästeblock gibt der Vorsänger mit dem Megafon das Lied vor – einfach auf ihn achten und einsteigen. Hier nochmal alle Lieder zum Durchhören. Auf geht’s, Lautern!",
+      titel: "Spieltag! Das Betzelied",
+      tipp: "Heute 18:30 in Bielefeld – und zum Abschluss die Hymne vom Betzenberg, 1978 geschrieben, Fritz Walter hatte die Idee. Beim Refrain „Olé Olé“ singt jeder mit. Im Gästeblock gibt der Vorsänger mit dem Megafon das Lied vor – einfach auf ihn achten und einsteigen. Darunter nochmal alle Lieder zum Durchhören. Auf geht’s, Lautern!",
+      video: { id: "At2a074KXg4", hochkant: false },
       wiederholung: true,
       text: ``,
       funfact: "43 Pflichtspiele gab es bisher zwischen Bielefeld und dem FCK: 21 Siege für Lautern, nur 10 für die Arminia.",
