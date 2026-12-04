@@ -8,6 +8,7 @@
 <style>
   :root{--rot:#c8102e;--dunkel:#7a0a1c;--bg:#1a0408;--karte:#2a080e;--text:#f6e9eb;--muted:#d3aab1}
   *{box-sizing:border-box;min-width:0}
+  [hidden]{display:none!important}
   body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at 50% 0,#4a0b16,var(--bg) 70%) fixed;color:var(--text);min-height:100vh;overflow-x:clip}
   header{text-align:center;padding:28px 16px 6px}
   h1{margin:0;font-size:clamp(1.7rem,6vw,2.5rem);line-height:1.1}
@@ -127,7 +128,7 @@
   }
 
   function zeichnen(){
-    const geschafft = K.tueren.filter((_, i) => gelernt(i)).length;
+    const geschafft = K.tueren.filter((_, i) => istOffen(i) && gelernt(i)).length;
     document.getElementById("fzahl").textContent = `${geschafft} von ${n} Liedern sitzen`;
     document.getElementById("fbalken").style.width = (geschafft / n * 100) + "%";
     document.getElementById("urkundeBtn").hidden = geschafft < n;
@@ -228,7 +229,7 @@
     if (!dlg.open) dlg.showModal();
   }
 
-  document.getElementById("urkundeBtn").addEventListener("click", urkunde);
+  document.getElementById("urkundeBtn").addEventListener("click", () => { if (K.tueren.every((_, i) => istOffen(i) && gelernt(i))) urkunde(); });
   zeichnen(); countdown(); countdown.h = setInterval(countdown, 1000);
 }
 </script>
