@@ -66,14 +66,18 @@
   .box h3{margin:0 0 4px;font-size:.78rem;color:#ff8fa0;font-weight:700}
   .box .wort{font-size:1.15rem;font-weight:800}
   #urkundeBild{width:100%;height:auto;border-radius:10px;display:block}
-  .rate{display:block;width:100%;text-align:left;font:inherit;color:var(--text);cursor:pointer;border:2px dashed #ff8fa0;background:linear-gradient(135deg,#3a0c14,#160306);border-radius:12px;padding:14px;margin:12px 0}
+  .rate{display:block;width:100%;text-align:left;color:var(--text);border:2px dashed #ff8fa0;background:linear-gradient(135deg,#3a0c14,#160306);border-radius:12px;padding:14px;margin:12px 0}
   .rate h3{margin:0 0 6px;font-size:.78rem;color:#ff8fa0}
   .rate .frage{font-size:1.05rem}
   .rate .wort{font-size:1.5rem;font-weight:800;display:block;margin:2px 0}
   .rate .los{font-size:.82rem;color:var(--muted)}
   .rate .antwort{display:none;margin-top:8px;padding-top:8px;border-top:1px solid #5e1a26}
   .rate.auf{border-style:solid}
-  .rate.auf .antwort{display:block}.rate.auf .los{display:none}
+  .rate.auf .antwort{display:block}.rate.auf .optionen{display:none}
+  .optionen{display:grid;gap:8px;margin-top:10px}
+  .opt{font:inherit;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--rot);background:#160306;color:var(--text);cursor:pointer;text-align:left}
+  .opt.falsch{opacity:.4;text-decoration:line-through;border-color:#5e1a26}
+  .gesperrt{background:#160306;border:1px dashed #5e1a26;border-radius:12px;padding:22px 14px;text-align:center;color:var(--muted);margin:12px 0}
   .woerter{max-width:760px;margin:0 auto 26px;padding:0 16px}
   .woerter h2{font-size:1.15rem;margin:0 0 4px}
   .woerter p{color:var(--muted);font-size:.88rem;margin:0 0 12px}
@@ -129,6 +133,16 @@
     get(k){ try { return localStorage.getItem(k); } catch(e) { return null; } },
     set(k,v){ try { localStorage.setItem(k, v); } catch(e) {} }
   };
+  const geloest = i => store.get("betze_wort_" + i) === "1";
+  function optionen(i){
+    const richtig = K.tueren[i].pfaelzisch.kurz;
+    const andere = K.tueren.map(t => t.pfaelzisch && t.pfaelzisch.kurz).filter(k => k && k !== richtig);
+    const falsch = [andere[(i * 3 + 1) % andere.length], andere[(i * 5 + 4) % andere.length]];
+    if (falsch[0] === falsch[1]) falsch[1] = andere[(i * 5 + 5) % andere.length];
+    const alle = [richtig, ...falsch];
+    const pos = i % 3; [alle[0], alle[pos]] = [alle[pos], alle[0]];
+    return alle;
+  }
   const gelernt = i => store.get("betze_gelernt_" + i) === "1";
   const yt = t => "https://www.youtube.com/results?search_query=" + encodeURIComponent("FCK Fangesang " + t);
   const dlg = document.getElementById("dlg");
@@ -189,11 +203,12 @@
       <h2 tabindex="-1" autofocus style="outline:none">${esc(tu.titel)}</h2>
       <div class="meta">Türchen ${i + 1} · ${fmt(tagVon(i))}${letzte ? " · " + esc(K.spiel) : ""}</div>
       ${tu.tipp ? `<div class="tipp">${esc(tu.tipp)}</div>` : ""}
-      ${tu.pfaelzisch ? `<button class="rate" id="rate" aria-expanded="false"><h3>Pfälzisch für Nordlichter · Wort des Tages</h3>
+      ${tu.pfaelzisch ? `<div class="rate ${geloest(i) ? "auf" : ""}" id="rate"><h3>Pfälzisch für Nordlichter · Wort des Tages</h3>
         <span class="frage">Was heißt …</span><span class="wort">${esc(tu.pfaelzisch.wort)}</span>
-        <span class="los">Erst raten, dann tippen 👆</span>
-        <span class="antwort">${esc(tu.pfaelzisch.bedeutung)}</span></button>` : ""}
-      ${anhoeren}
+        <div class="optionen">${optionen(i).map(o => `<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>
+        <span class="antwort">✔️ ${esc(tu.pfaelzisch.bedeutung)}</span></div>` : ""}
+      <div id="medien" ${tu.pfaelzisch && !geloest(i) ? "hidden" : ""}>${anhoeren}</div>
+      ${tu.pfaelzisch && !geloest(i) && anhoeren ? `<div class="gesperrt" id="gesperrt">🔒 Das Video gibt’s, sobald du das Wort des Tages gelöst hast.</div>` : ""}
       ${hatText ? `<div class="text">${esc(tu.text.trim())}</div>` : '<div class="text"><span class="leer">Den Text am besten im Video mitlesen.</span></div>'}
       ${liste ? `<h3 style="margin:18px 0 0;font-size:1rem">Alle Lieder nochmal</h3>${liste}` : ""}
       ${tu.funfact ? `<div class="extra">
@@ -203,8 +218,15 @@
       <div class="reihe"><button class="btn" id="zu">Schließen</button></div>`;
     document.getElementById("gel").onchange = e => { store.set("betze_gelernt_" + i, e.target.checked ? "1" : "0"); zeichnen(); };
     document.getElementById("zu").onclick = () => dlg.close();
-    const r = document.getElementById("rate");
-    if (r) r.onclick = () => { r.classList.toggle("auf"); r.setAttribute("aria-expanded", r.classList.contains("auf")); };
+    document.querySelectorAll("#rate .opt").forEach(btn => btn.onclick = () => {
+      if (btn.dataset.o === tu.pfaelzisch.kurz) {
+        store.set("betze_wort_" + i, "1");
+        document.getElementById("rate").classList.add("auf");
+        document.getElementById("medien").hidden = false;
+        const g = document.getElementById("gesperrt"); if (g) g.remove();
+        toast("Richtig! Video freigeschaltet 🎉");
+      } else { btn.classList.add("falsch"); btn.disabled = true; toast("Knapp daneben – nochmal!"); }
+    });
     document.querySelectorAll("#inhalt .liste [data-j]").forEach(b => b.onclick = () => oeffnen(+b.dataset.j));
     document.getElementById("inhalt").scrollTop = 0; dlg.scrollTop = 0;
     if (!dlg.open) dlg.showModal();

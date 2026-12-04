@@ -5,6 +5,7 @@
 //  video:  { id: "YouTube-ID", hochkant: true }  – hochkant: true für Shorts
 //  audio:  optional MP3 im Ordner "audio/", z. B. "audio/01.mp3"
 //  text:   Liedtext zwischen den Backticks `...`
+//  pfaelzisch.kurz: die richtige Antwort im Rätsel (kurz halten)
 // ============================================================
 
 window.KALENDER = {
@@ -20,7 +21,7 @@ window.KALENDER = {
       video: { id: "cNb_fUrWqmI", hochkant: true },
       text: `Schalalalalalala Kaiserslautern`,
       funfact: "Bei der WM 1954 standen fünf Spieler des FCK im Weltmeister-Team – mehr als von jedem anderen Verein.",
-      pfaelzisch: { wort: "Woi", bedeutung: "Wein. Wird in der Pfalz gern als Schorle getrunken." }
+      pfaelzisch: { wort: "Woi", kurz: "Wein", bedeutung: "Wein. Wird in der Pfalz gern als Schorle getrunken." }
     },
     {
       titel: "Hört ihr die Kurve schrein",
@@ -31,7 +32,7 @@ alles für den Verein.
 Wir lassen dich nie im Stich,
 Lautern, ich liebe dich!`,
       funfact: "Das Stadion auf dem Betzenberg heißt seit 1985 Fritz-Walter-Stadion, benannt nach dem Weltmeister-Kapitän von 1954.",
-      pfaelzisch: { wort: "Dubbeglas", bedeutung: "Das typische Pfälzer Schoppenglas mit den eingedrückten Punkten (Dubbe = Tupfen)." }
+      pfaelzisch: { wort: "Dubbeglas", kurz: "Schoppenglas mit Tupfen", bedeutung: "Das typische Pfälzer Schoppenglas mit den eingedrückten Punkten (Dubbe = Tupfen)." }
     },
     {
       titel: "Lautern allez",
@@ -40,7 +41,7 @@ Lautern, ich liebe dich!`,
       text: `Lautern allez, Lautern allez,
 Lautern allez, allez, allez, allez!`,
       funfact: "1998 wurde der FCK unter Otto Rehhagel Deutscher Meister – als Aufsteiger. Das hat in der Bundesliga sonst niemand geschafft.",
-      pfaelzisch: { wort: "Lautre", bedeutung: "So sagt der Pfälzer zu Kaiserslautern." }
+      pfaelzisch: { wort: "Lautre", kurz: "Kaiserslautern", bedeutung: "So sagt der Pfälzer zu Kaiserslautern." }
     },
     {
       titel: "Deutscher Pokalsieger 1996",
@@ -50,7 +51,7 @@ Lautern allez, allez, allez, allez!`,
 deutscher Pokalsieger!
 1996, FCK!`,
       funfact: "Seinen ersten DFB-Pokal holte der FCK 1990. Im Pokalfinale 1996 hieß der Gegner Karlsruher SC.",
-      pfaelzisch: { wort: "ajo", bedeutung: "„Ja“ bzw. „na klar“ – passt fast immer." }
+      pfaelzisch: { wort: "ajo", kurz: "Ja / na klar", bedeutung: "„Ja“ bzw. „na klar“ – passt fast immer." }
     },
     {
       titel: "Forza FCK",
@@ -61,7 +62,7 @@ rot weiß rot olé.
 Mein Leben hab ich dir vermacht,
 jeden Tag und jede Nacht.`,
       funfact: "Rekordspieler des FCK in der Bundesliga ist Werner Melzer mit 374 Einsätzen.",
-      pfaelzisch: { wort: "ebbes", bedeutung: "Etwas. „Willscht ebbes trinke?“" }
+      pfaelzisch: { wort: "ebbes", kurz: "Etwas", bedeutung: "Etwas. „Willscht ebbes trinke?“" }
     },
     {
       titel: "Ein Leben lang",
@@ -73,7 +74,7 @@ Bis der Tod uns trennt,
 bis die Welt untergeht,
 für immer FCK!`,
       funfact: "Stefan Kuntz erzielte 75 Bundesliga-Tore für den FCK.",
-      pfaelzisch: { wort: "Dummel dich!", bedeutung: "Beeil dich! – nützlich, wenn der Zug zum Stadion gleich fährt." }
+      pfaelzisch: { wort: "Dummel dich!", kurz: "Beeil dich!", bedeutung: "Beeil dich! – nützlich, wenn der Zug zum Stadion gleich fährt." }
     },
     {
       titel: "Das Palzlied",
@@ -81,7 +82,7 @@ für immer FCK!`,
       video: { id: "_IrQmwloi3M", hochkant: true },
       text: ``,
       funfact: "Nach dem Umbau für die WM 2006 fasste das Fritz-Walter-Stadion 49.327 Zuschauer.",
-      pfaelzisch: { wort: "annerschtwu", bedeutung: "Anderswo. Und annerschtwu is annerscht – eben nicht wie in de Palz." }
+      pfaelzisch: { wort: "annerschtwu", kurz: "Anderswo", bedeutung: "Anderswo. Und annerschtwu is annerscht – eben nicht wie in de Palz." }
     },
     {
       titel: "Spieltag! Das Betzelied",
@@ -90,7 +91,7 @@ für immer FCK!`,
       wiederholung: true,
       text: ``,
       funfact: "43 Pflichtspiele gab es bisher zwischen Bielefeld und dem FCK: 21 Siege für Lautern, nur 10 für die Arminia.",
-      pfaelzisch: { wort: "Betze", bedeutung: "Der Betzenberg – Berg, Stadion und Heimat in einem Wort." }
+      pfaelzisch: { wort: "Betze", kurz: "Der Betzenberg", bedeutung: "Der Betzenberg – Berg, Stadion und Heimat in einem Wort." }
     }
   ]
 };
